@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://8fana4hpclsy"]
+
+[ext_resource type="Script" uid="uid://b0btp2bw83hgo" path="res://road.gd" id="1_h2yge"]
+[ext_resource type="Script" uid="uid://dxrm1cpybc0lq" path="res://car.gd" id="2_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://bhc1gonj65lw7" path="res://assets/BackgroundSky_sunrise2.png" id="2_lquwl"]
+[ext_resource type="Script" uid="uid://cb00gbmxbb1uo" path="res://car_sprite.gd" id="3_lquwl"]
+[ext_resource type="Texture2D" uid="uid://dx008t5acl270" path="res://assets/AutoSpritesheetIdle.png" id="4_kek77"]
+[ext_resource type="Texture2D" uid="uid://dx2fh5sc68ehy" path="res://assets/AutoSpritesheetLeft2.png" id="5_4c57u"]
+[ext_resource type="Texture2D" uid="uid://d2q70k75fc2q8" path="res://assets/AutoSpritesheetLeft1.png" id="6_efxa6"]
+[ext_resource type="Texture2D" uid="uid://cckckgnka6uyf" path="res://assets/AutoSpritesheetRight2.png" id="7_dg77c"]
+[ext_resource type="Texture2D" uid="uid://dxpbp7rydqpik" path="res://assets/AutoSpritesheetRight1.png" id="8_ycdy4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w48qg"]
+atlas = ExtResource("4_kek77")
+region = Rect2(0, 0, 108, 82)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vivmo"]
+atlas = ExtResource("5_4c57u")
+region = Rect2(0, 0, 116, 82)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2cqfq"]
+atlas = ExtResource("6_efxa6")
+region = Rect2(0, 0, 110, 82)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yaehf"]
+atlas = ExtResource("7_dg77c")
+region = Rect2(0, 0, 118, 82)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_074og"]
+atlas = ExtResource("8_ycdy4")
+region = Rect2(0, 0, 110, 82)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_efxa6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w48qg")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vivmo")
+}],
+"loop": true,
+"name": &"turn_left_hard",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2cqfq")
+}],
+"loop": true,
+"name": &"turn_left_soft",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yaehf")
+}],
+"loop": true,
+"name": &"turn_right_hard",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_074og")
+}],
+"loop": true,
+"name": &"turn_right_soft",
+"speed": 5.0
+}]
+
+[node name="Main" type="Node2D" unique_id=344497960]
+
+[node name="Road" type="Node2D" parent="." unique_id=237686807]
+script = ExtResource("1_h2yge")
+
+[node name="Background" type="Sprite2D" parent="Road" unique_id=1644492948]
+texture = ExtResource("2_lquwl")
+
+[node name="TreePool" type="Node2D" parent="." unique_id=786838595]
+z_index = 10
+z_as_relative = false
+
+[node name="Car" type="Node2D" parent="." unique_id=911067753]
+script = ExtResource("2_1bvp3")
+
+[node name="Car_Sprite" type="AnimatedSprite2D" parent="Car" unique_id=353954363]
+scale = Vector2(1.3, 1.3)
+sprite_frames = SubResource("SpriteFrames_efxa6")
+animation = &"idle"
+script = ExtResource("3_lquwl")
